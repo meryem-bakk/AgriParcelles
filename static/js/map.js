@@ -151,6 +151,40 @@ const coucheRayon10km = L.circle([34.92, -2.32], {
 });
 controleCouches.addOverlay(coucheRayon10km, "Zone Z8 : rayon de 10 km");
 
+// ---------- Projet de géostatistique : zone d'étude et points-guides ----------
+// Zone d'étude : plaine de la Basse Moulouya (Garet, Bou Areg, Zebra/Zaïo, Triffa), ≈ 3 940 km².
+// Points-guides : grille régulière (maille ≈ 6,4 km, UTM 30N) pour digitaliser
+// les 85 parcelles supplémentaires (Z8-P16 à Z8-P100). Voir geostat/scripts/.
+const coucheZoneGeostat = L.geoJSON(null, {
+    style: { color: "#ffeb3b", weight: 2, fillOpacity: 0.05 },
+    interactive: false      // ne gêne pas la digitalisation
+});
+controleCouches.addOverlay(coucheZoneGeostat, "Zone d'étude géostat");
+
+const couchePointsGuides = L.geoJSON(null, {
+    pointToLayer: function (entite, latlng) {
+        return L.circleMarker(latlng, {
+            radius: 5, color: "#000", weight: 1,
+            fillColor: "#4caf50", fillOpacity: 1
+        }).bindTooltip(entite.properties.guide);
+    }
+});
+controleCouches.addOverlay(couchePointsGuides, "Points-guides (85)");
+
+function chargerGeojson(url, couche) {
+    fetch(url)
+        .then(function (reponse) {
+            if (!reponse.ok) {
+                throw new Error("erreur " + reponse.status);
+            }
+            return reponse.json();
+        })
+        .then(function (geojson) { couche.addData(geojson); })
+        .catch(function (erreur) { console.error(url + " introuvable :", erreur); });
+}
+chargerGeojson("/static/data/zone_basse_moulouya.geojson", coucheZoneGeostat);
+chargerGeojson("/static/data/points_guides_85.geojson", couchePointsGuides);
+
 // Légende des deux contours : un trait en pointillés de leur couleur.
 // Une ligne n'apparaît que si son contour est affiché ; sans contour, pas de légende.
 const controleLegendeContours = L.control({ position: "bottomright" });
@@ -159,7 +193,8 @@ controleLegendeContours.onAdd = function () {
     div.innerHTML =
         '<div class="panneau-titre">Contours</div>' +
         '<div id="legende-region"><span class="trait-legende" style="border-color:#ff4081"></span>Région de l’Oriental</div>' +
-        '<div id="legende-rayon"><span class="trait-legende" style="border-color:#00bcd4"></span>Zone Z8 : rayon de 10 km</div>';
+        '<div id="legende-rayon"><span class="trait-legende" style="border-color:#00bcd4"></span>Zone Z8 : rayon de 10 km</div>' +
+        '<div id="legende-zone-geostat"><span class="trait-legende" style="border-color:#ffeb3b"></span>Zone d’étude géostat</div>';
     return div;
 };
 controleLegendeContours.addTo(map);
@@ -168,13 +203,15 @@ function majLegendeContours() {
     const region = map.hasLayer(coucheRegion);
     const rayon = map.hasLayer(coucheRayon10km);
     document.getElementById("legende-region").hidden = !region;
+    const zoneGeostat = map.hasLayer(coucheZoneGeostat);
     document.getElementById("legende-rayon").hidden = !rayon;
-    controleLegendeContours.getContainer().hidden = !(region || rayon);
+    document.getElementById("legende-zone-geostat").hidden = !zoneGeostat;
+    controleLegendeContours.getContainer().hidden = !(region || rayon || zoneGeostat);
 }
 
 // Mise à jour quand un contour est coché, décoché ou affiché par « Vue région »
 map.on("layeradd layerremove", function (e) {
-    if (e.layer === coucheRegion || e.layer === coucheRayon10km) {
+    if (e.layer === coucheRegion || e.layer === coucheRayon10km || e.layer === coucheZoneGeostat) {
         majLegendeContours();
     }
 });

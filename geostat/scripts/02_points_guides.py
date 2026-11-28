@@ -13,7 +13,7 @@ P=json.load(open(os.path.join(OUT,'p15.json'),encoding='utf-8'))
 E15=np.array([f.transform(q['lon'],q['lat']) for q in P])
 minx,miny,maxx,maxy=inner.bounds
 best=None
-for s in np.arange(3000,4200,10):
+for s in np.arange(3000,8000,10):
   for ox in (0,s/4,s/2,3*s/4):
     for oy in (0,s/4,s/2,3*s/4):
       G=[(x,y) for x in np.arange(minx+ox,maxx,s) for y in np.arange(miny+oy,maxy,s) if inner.contains(Point(x,y))]

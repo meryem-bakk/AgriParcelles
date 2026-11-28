@@ -9,14 +9,16 @@ import os
 REPO=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..'))
 OUT=os.path.join(REPO,'geostat','data')
 # contour approximatif : plaine de Zebra/Zaïo (ouest Moulouya) + plaine des Triffa (est)
-V=[(-2.78,34.93),(-2.70,34.99),(-2.55,35.05),(-2.42,35.11),(-2.34,35.12),(-2.22,35.10),
-   (-2.12,35.09),(-2.07,35.00),(-2.10,34.93),(-2.22,34.89),(-2.31,34.86),(-2.38,34.82),
-   (-2.48,34.82),(-2.60,34.84),(-2.72,34.87)]
+# Basse Moulouya complète : Garet + Bou Areg (ouest, lagune de Marchica) + Zebra/Zaïo + Triffa (est)
+V=[(-3.42,34.80),(-3.44,34.95),(-3.36,35.05),(-3.20,35.08),(-3.06,35.11),(-2.98,35.15),
+   (-2.87,35.17),(-2.78,35.15),(-2.70,35.09),(-2.55,35.05),(-2.42,35.11),(-2.34,35.12),
+   (-2.22,35.10),(-2.12,35.09),(-2.07,35.00),(-2.10,34.93),(-2.22,34.89),(-2.31,34.86),
+   (-2.38,34.82),(-2.48,34.80),(-2.60,34.79),(-2.75,34.77),(-2.95,34.75),(-3.20,34.74)]
 poly=Polygon(V)
 reg=shape(json.load(open(os.path.join(REPO,'static','data','region_oriental.geojson'),encoding='utf-8'))['features'][0]['geometry'])
 poly=poly.intersection(reg)
 # retirer la mer avec un masque terre/mer (~1 km)
-xs=np.arange(-2.80,-2.04,0.004); ys=np.arange(34.80,35.14,0.004)
+xs=np.arange(-3.46,-2.04,0.004); ys=np.arange(34.72,35.20,0.004)
 from shapely.geometry import box
 from shapely.ops import unary_union
 sea=[box(x,y,x+0.004,y+0.004) for x in xs for y in ys if not globe.is_land(y+0.002,x+0.002)]
@@ -32,6 +34,6 @@ for num,cul,g in c.execute("select num_parcelle,culture,geom from parcelles orde
     pts.append((num,cul,p)); 
     if not poly.contains(p): print('HORS ZONE',num)
 json.dump({"type":"FeatureCollection","name":"zone_basse_moulouya","crs_note":"EPSG:4326",
- "features":[{"type":"Feature","properties":{"nom":"Plaine de la Basse Moulouya (Triffa + Zebra)","source":"Contour approximatif tracé à main levée, découpé par la région Oriental et le trait de côte"},"geometry":mapping(poly)}]},open(os.path.join(OUT,'zone_basse_moulouya.geojson'),'w',encoding='utf-8'))
+ "features":[{"type":"Feature","properties":{"nom":"Plaine de la Basse Moulouya (Garet, Bou Areg, Zebra, Triffa)","source":"Contour approximatif tracé à main levée, découpé par la région Oriental et le trait de côte"},"geometry":mapping(poly)}]},open(os.path.join(OUT,'zone_basse_moulouya.geojson'),'w',encoding='utf-8'))
 json.dump([{"num":n,"culture":cu,"lat":p.y,"lon":p.x} for n,cu,p in pts],open(os.path.join(OUT,'p15.json'),'w',encoding='utf-8'))
 print(poly.bounds)
