@@ -4,11 +4,12 @@ Lancement : python app.py, puis http://127.0.0.1:5000
 """
 import json
 import math
+import os
 import sqlite3
 from datetime import date
 
 import ee
-from flask import Flask, Response, jsonify, render_template, request
+from flask import Flask, Response, abort, jsonify, render_template, request, send_from_directory
 
 from db import get_connection
 from extraire_series import nettoyer, serie_gee
@@ -129,10 +130,24 @@ def verifier_attributs(donnees):
 
 # ---------- Routes ----------
 
+# F7 : dossier des cartes de krigeage produites par geostat/scripts/04_analyse_geostat.R
+DOSSIER_RASTERS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "geostat", "rasters")
+
+
 @app.route("/")
 def index():
     """Page principale : la carte (static/index.html)."""
     return app.send_static_file("index.html")
+
+
+@app.route("/geostat/rasters/<path:nom>")
+def rasters_geostat(nom):
+    """F7 : cartes de krigeage (GeoTIFF en WGS 84) et leurs métadonnées, lues par le navigateur.
+    Seuls les .tif et le fichier LISEZMOI sont servis ; send_from_directory refuse
+    tout chemin qui sortirait du dossier."""
+    if not (nom.endswith(".tif") or nom == "LISEZMOI_rasters.txt"):
+        abort(404)
+    return send_from_directory(DOSSIER_RASTERS, nom)
 
 
 @app.route("/api/parcelles", methods=["GET"])

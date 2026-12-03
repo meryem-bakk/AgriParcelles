@@ -220,3 +220,93 @@ html, body {
 .bouton-popup:hover { background: #f0f0f0; }
 .bouton-supprimer { color: #c0392b; border-color: #c0392b; }
 
+/* ---------- F7 : visualisation des résultats géostatistiques ---------- */
+.geostat-conteneur .bouton-carte {
+    display: block;
+}
+
+.geostat-panneau {
+    margin-top: 6px;
+    width: 235px;
+    max-height: calc(100vh - 260px);   /* le panneau défile s'il est plus haut que l'écran */
+    overflow-y: auto;
+}
+
+.geostat-panneau label {
+    display: block;
+    margin-bottom: 4px;
+    cursor: pointer;
+}
+
+.geostat-panneau input[type="checkbox"] {
+    display: inline;
+    width: auto;
+    margin: 0 4px 0 0;
+    vertical-align: middle;
+}
+
+.geostat-basculer {
+    width: 100%;
+    margin: 4px 0 8px;
+}
+
+.geostat-opacite input[type="range"] {
+    width: 100%;
+    padding: 0;
+}
+
+.geostat-message {
+    color: #c0392b;
+    margin-bottom: 6px;
+}
+
+.geostat-message:empty {
+    display: none;
+}
+
+.geostat-valeur {
+    background: #f4f6f9;
+    border-radius: 4px;
+    padding: 5px 6px;
+    margin: 6px 0 8px;
+    line-height: 1.4;
+}
+
+.geostat-legende {
+    margin-bottom: 8px;
+}
+
+.geostat-legende-titre {
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+
+.geostat-classe {
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.geostat-case {
+    display: inline-block;
+    width: 22px;
+    height: 12px;
+    margin-right: 6px;
+    vertical-align: middle;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.geostat-modele {
+    font-size: 11px;
+    color: #555;
+    border-top: 1px solid #ddd;
+    padding-top: 5px;
+}
+
+.geostat-modele:empty {
+    display: none;
+}
+
+.geostat-popup .leaflet-popup-content {
+    font-size: 13px;
+    line-height: 1.4;
+}

@@ -70,9 +70,13 @@
     <!-- Leaflet, puis Geoman (qui s'appuie sur Leaflet), puis nos scripts, chacun UNE seule fois -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://unpkg.com/@geoman-io/leaflet-geoman-free@2/dist/leaflet-geoman.min.js"></script>
+    <!-- F7 : lecture des GeoTIFF dans le navigateur (copies locales des bibliothèques, voir static/lib/) -->
+    <script src="/static/lib/georaster/georaster.browser.bundle.min.js"></script>
+    <script src="/static/lib/georaster-layer-for-leaflet/georaster-layer-for-leaflet.min.js"></script>
     <script src="/static/js/map.js"></script>
     <script src="/static/js/parcelles.js"></script>
     <script src="/static/js/ndvi.js"></script>
     <script src="/static/js/mapserver.js"></script>
+    <script src="/static/js/geostat.js"></script>
 </body>
 </html>
