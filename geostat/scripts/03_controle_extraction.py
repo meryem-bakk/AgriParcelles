@@ -117,7 +117,7 @@ def extraire(parcelles):
     def centroide(f):
         c = f.geometry().centroid(maxError=1, proj=proj_utm)
         xy = c.transform(proj_utm, 1).coordinates()
-        ll = c.transform("EPSG:4326", 0.0001).coordinates()
+        ll = c.transform("EPSG:4326", 1).coordinates()
         return ee.Feature(c, {"num": f.get("num"),
                               "x": xy.get(0), "y": xy.get(1),
                               "lon": ll.get(0), "lat": ll.get(1),

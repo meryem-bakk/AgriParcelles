@@ -1,0 +1,12 @@
+Cartes de krigeage des températures de surface (LST) — octobre 2026
+Zone : plaine de la Basse Moulouya (Garet, Bou Areg, Zebra, Triffa), Oriental, Maroc
+Données : 100 parcelles AgriParcelles, MODIS MOD11A2 v061 (moyenne jour/nuit), SRTM (dérive externe)
+Méthode : Krigeage universel avec dérive externe (altitude) et dérive en X, Y
+Tendance : T ~ X + Y + Alt
+Modèle de variogramme : Exponentiel
+  gamma(h) = 0.192 + 0.394 * [1 - exp(-h/8477)]  (h > 0 ; gamma(0) = 0)
+Validation croisée : ME = 0.003 ; MAE = 0.509 ; RMSE = 0.630 ; RMSSE = 0.961 °C
+Résolution : 250 m ; NoData : -9999 ; type : Float32
+Systèmes : *_utm30n.tif = WGS 84 / UTM zone 30N (EPSG:32630) ; *_wgs84.tif = WGS 84 (EPSG:4326)
+temperature_krigeage : température estimée (°C) ; ecart_type_krigeage : écart-type de krigeage (°C)
+Produit le 03/12/2026 15:35 par geostat/scripts/04_analyse_geostat.R
